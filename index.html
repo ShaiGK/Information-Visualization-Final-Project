@@ -52,6 +52,8 @@
   
   <!-- Visualization: three linked views -->
   <div class="vis-holder">
+   <div class="vis-layout">
+    <div class="views-column">
 
     <!-- Shared operating system legend for all three views (js/shared.js draws into #os-legend) -->
     <div id="os-legend" class="os-legend"></div>
@@ -59,6 +61,7 @@
     <!-- View A: test scorecard (js/scorecard.js draws into #scorecard) -->
     <section class="view-panel" aria-labelledby="scorecard-title">
       <h2 id="scorecard-title">A. Test scorecard</h2>
+      <p class="view-note">Each point is one fingerprinting test. The further right a point is, the more groups the test splits the 76 configurations into; the higher it is, the more configurations got the same answer on every visit. Tests in the shaded corner are both stable and distinctive, so they are the ones worth writing up. Hollow diamonds are baselines we compare against. <strong>How to use it:</strong> hover a point for its exact numbers, click it to list which devices share each result (in the details panel), and select devices in the other views to recompute the scorecard for just those devices.</p>
       <div id="scorecard" class="view"></div>
     </section>
 
@@ -74,6 +77,14 @@
       <div id="boxplots" class="view"></div>
     </section>
 
+    </div>
+
+    <!-- Details panel (js/details.js draws into #details): selected configurations and test groups -->
+    <aside class="details-panel" aria-labelledby="details-title">
+      <h2 id="details-title">Details</h2>
+      <div id="details" aria-live="polite"></div>
+    </aside>
+   </div>
   </div>
   
   <!-- Your writeup goes here -->
@@ -91,7 +102,56 @@
 
     <h1>Visualization explanation</h1>
 
-    <p><em>Final visualization screenshots (PNG images), design justifications, UI walk-through, and linked presentation slides.</em></p>
+    <p>The visualization answers one question: which WebGPU fingerprinting tests are worth writing up? It does this with three views that share one color encoding (operating system) and one selection. The test scorecard (A) gives the answer at the level of tests. The GPU timing distribution (B) and the box plots by operating system and browser (C) look at the one quantitative test, GPU dispatch timing, at the level of devices. A details panel on the right lists whatever is selected and, after a scorecard point is clicked, which devices share each result of that test. Our presentation slides are <a href="https://docs.google.com/presentation/d/1fu1yEfIgvdet9oKUvffNc5hXph0ooH_paLcIUWEGkCY/edit?usp=sharing">linked here</a>.</p>
+
+    <figure class="writeup-figure">
+      <img src="images/visualization-overview.png" alt="The full visualization: the operating system legend, the test scorecard, the GPU timing distribution and the box plots on the left, and the details panel on the right.">
+      <figcaption>The full tool. The three views sit on the left under one shared operating system legend, and the details panel stays in view on the right while the page scrolls.</figcaption>
+    </figure>
+
+    <h2>How to use it</h2>
+
+    <ol>
+      <li>Start with the scorecard. Hover a point to read its exact numbers. Tests inside the shaded corner are both stable and distinctive.</li>
+      <li>Click a scorecard point to see, in the details panel, which devices share each result of that test. Each group has a Select button.</li>
+      <li>Select devices in any view: drag across the timing distribution, click a box in the box plots, click an operating system in the legend, or press Select on a group in the details panel. Every view updates, and the details panel lists the selected devices.</li>
+      <li>Watch the scorecard while a selection is active. It recomputes every test for just the selected devices, which answers questions such as "do any of our tests tell the Android phones apart from each other?"</li>
+      <li>Press Escape, or Clear in the details panel, to return to all 76 configurations.</li>
+    </ol>
+
+    <h2>The test scorecard</h2>
+
+    <figure class="writeup-figure">
+      <img src="images/scorecard.png" alt="The test scorecard with all 76 configurations. WebGPU features and WebGPU limits sit inside the shaded worth-writing-up region.">
+      <figcaption>The scorecard over all 76 configurations. WebGPU features and WebGPU limits are the only tests in the worth-writing-up region.</figcaption>
+    </figure>
+
+    <p>The scorecard puts the two measures that decide whether a test is useful on the two position channels, which are the most accurate channels for comparing quantities. The x axis is the number of distinct results a test gives across configurations, and the y axis is the percent of configurations that got the same result on every visit. The x axis is logarithmic because the counts run from 2 to 128, and on a linear axis every test except FingerprintJS would be squeezed into the left fifth of the chart. The shaded region marks our cutoffs for a test worth writing up (at least 15 distinct results and at least 85% stable), and a footnote states them so that a reader can disagree with them. The two baselines, the WebGL renderer string and FingerprintJS, are drawn as hollow diamonds rather than filled circles, because they are what we compare against rather than tests we evaluate. Points are tests, not devices, so the scorecard does not use the operating system colors. Two annotations point out findings a first-time reader might miss: FingerprintJS splits devices well but changes its ID between visits on most configurations, and subnormal mode and compile messages are perfectly stable but split devices into only two or three groups.</p>
+
+    <h2>Linking and recalculation</h2>
+
+    <figure class="writeup-figure">
+      <img src="images/scorecard-linked-selection.png" alt="Android selected in the legend. The scorecard has recomputed every test for the 29 Android configurations, with dashed circles showing the positions over all configurations, and the details panel lists the 29 configurations.">
+      <figcaption>Selecting Android in the legend. The scorecard recomputes every test for the 29 Android configurations, dashed circles show where each test sits for all 76, and the details panel lists the selection.</figcaption>
+    </figure>
+
+    <p>Because the scorecard's points are tests, it cannot highlight selected devices the way the other views do. Instead it recomputes both measures for only the selected configurations and animates each point to its new position. A dashed circle and a thin line show where the test sits for all configurations, so the reader sees how much the selection changes it. The example above shows why this matters. Over all devices, WebGPU features and limits are the strongest tests, but within the 29 Android configurations they give only 8 distinct results each, while the WebGL renderer baseline still gives 19. Every view only talks to the others through one shared selection event, so any view can start a selection and the rest follow.</p>
+
+    <figure class="writeup-figure writeup-figure-narrow">
+      <img src="images/test-groups.png" alt="The details panel after clicking WebGPU features, listing groups of configurations that share a result, with a Select button on each group.">
+      <figcaption>Clicking WebGPU features lists its 21 result groups. The largest group is 11 iPhone and iPad configurations that all report the same feature set.</figcaption>
+    </figure>
+
+    <p>Clicking a scorecard point gives details on demand for that test. The panel lists every group of configurations that gave the same result, largest first, and marks configurations whose result changed between visits. Selecting a group and then reading the scorecard shows whether any other test can split that group apart, which is the "isolate a single test" task from our task analysis.</p>
+
+    <h2>The timing views</h2>
+
+    <figure class="writeup-figure">
+      <img src="images/cdf-brush-linked.png" alt="A brush across the timing distribution between about 5 and 13 milliseconds selects 29 configurations. Unselected lines turn gray, and in the box plots the selected visits appear as filled dots over their boxes.">
+      <figcaption>Brushing the timing distribution between about 5 and 13 ms. Lines outside the range turn gray, and the box plots show the selected visits as filled dots.</figcaption>
+    </figure>
+
+    <p>The timing distribution (B) draws one cumulative distribution line per configuration on a log time axis, colored by operating system. A steep line means a device gives nearly the same time on every run, and lines far apart are devices the timing test can tell apart. Dragging across it selects every configuration whose median time falls in the range. The box plots (C) summarize every visit's median time for each operating system and browser, so whole platforms can be compared without 76 overlapping lines. Boxes that do not overlap are groups the timing test separates, and clicking a box selects that group. Together they show that timing separates platforms clearly, with the Windows virtual machines near 160 ms and the Macs near 2 ms, but that phones within one platform overlap heavily.</p>
 
     <h1>Data Analysis</h1>
 
@@ -137,9 +197,11 @@
 
     <h1>Conclusion</h1>
 
-    <p><em>Short summary of work completed and areas for improvement/future-work.</em></p>
+    <p>We built an interactive tool that helps researchers decide which WebGPU fingerprinting tests are worth writing up. It links a test scorecard, a distribution of GPU timings and a set of box plots through one shared selection, and adds a details panel that lists the selected devices and the result groups of any test. Its main contribution is the recalculating scorecard. A researcher can select any group of devices in any view and immediately see which tests still tell those devices apart.</p>
 
-    <p><em>Expectation: Meaningfully wraps up project and has good future directions.</em></p>
+    <p>The tool makes the answer to our question visible. Over all 76 configurations, WebGPU features (21 distinct results, 90.8% of configurations stable) and WebGPU limits (19 results, 97.4% stable) are the two tests that are both distinctive and stable. Subnormal mode and compile messages never change between visits but split devices into only two or three groups, so they add little on their own. Together, the six WebGPU tests give 33 different signatures, and 14 configurations have a signature no other configuration shares. The biggest weakness is Apple's mobile hardware: 10 iPhone and iPad configurations on Safari share one signature. FingerprintJS, the existing tool we compare against, gives the most distinct results, but it changed its visitor ID between visits on 51 of the 76 configurations. Our tests are steadier, even though they distinguish fewer devices. GPU timing separates platforms, but not individual phones within one platform.</p>
+
+    <p>There are several directions for future work. The data has gaps: Windows ran only in virtual machines with a software renderer, Android only with Chrome, and every mobile device was visited only 5 times. A second sweep on real Windows GPUs and with more mobile visits would make the stability numbers more trustworthy. In the tool, a view that shows how many signature groups merge when one test is removed would answer the "isolate a test" task more directly than the scorecard does now. Letting the user move the cutoffs of the worth-writing-up region would make our judgment call explicit and adjustable. Finally, testing the tool with researchers from Professor Solomos's lab would show whether the recalculating scorecard is as clear to them as it is to us.</p>
 
 
     <h1>Acknowledgments</h1>
@@ -162,5 +224,6 @@
   <script src="js/scorecard.js"></script>
   <script src="js/cdf.js"></script>
   <script src="js/boxplots.js"></script>
+  <script src="js/details.js"></script>
 </body>
 </html>
