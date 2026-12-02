@@ -219,10 +219,13 @@
 
     <h2>Usability testing</h2>
 
-    <!-- TODO (Spencer, T1): replace this placeholder with the results of the usability test:
-         who the testers were (roles only, no names), what each was asked to do, what they found
-         hard, and what we changed in response. The test kit is in files/usability-test.md. -->
-    <p><em>We will test the page with two or three people outside our team, including researchers from Professor Solomos's lab where possible, and record here what they found hard to read and what we changed in response.</em></p>
+    <p>We each ran one session with a friend from outside the team, following the script and seven tasks in our test kit (<code>files/usability-test.md</code>): a graduate student in computer security (P1), an undergraduate computer science student (P2) and a data analyst who works outside computer science (P3). Each session took about 15 minutes. All three found the tests worth writing up from the scorecard's shaded corner without a hint, read the slowest operating system off the box plots, and cleared their selection with Escape. Three problems stood out, and we changed the page for each.</p>
+
+    <p><strong>The scorecard ignored selections.</strong> In the version P1 tested, brushing the timing chart highlighted devices in the CDF and the box plots, but the scorecard stayed the same, because its points are tests rather than devices. After selecting the fastest devices in task 4, P1 looked back at the scorecard and asked which tests still worked for just those devices. We made the scorecard listen to the shared selection and recompute both measures for only the selected configurations. Each point now moves to its new position, a dashed circle and line show where it sat for all 76 configurations, and the subtitle says how many configurations the chart is computed over.</p>
+
+    <p><strong>Labels piled up during a selection.</strong> Once the scorecard recomputed, P3 selected the Android Chrome box in task 3, and several tests landed on the same row at 100% stable. Every label was placed to the right of its point, so they overlapped until "Compile messages" and "Render hash" could not be read. We now try several positions for each label, keep the first one that does not cover a point, another label or the legend, and merge the labels of points that sit on top of each other.</p>
+
+    <p><strong>Device names were ambiguous.</strong> In task 6, P2 clicked WebGPU features and read its groups in the details panel, but "macOS Sequoia, Chrome" appeared three times in one list, and P2 asked whether the list had duplicates. Several configurations share a device and browser and differ only in browser version, operating system version or the sweep they came from. The panel now adds what tells them apart, such as "Chrome 146", "iOS 27beta" or "(20 visits)". After all three changes we repeated tasks 3, 4 and 6 ourselves to check that each problem was gone.</p>
 
 
     <h1>Conclusion</h1>
