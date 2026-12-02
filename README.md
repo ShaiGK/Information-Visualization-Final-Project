@@ -52,7 +52,7 @@ Each folder has an explanatory `README.md` file
 
 * `js` will contain all JavaScript files you write.
 
-  * `visualization.js` is the main code that builds all your visualizations. Each visualization should be built following the [Reusable Chart model](https://bost.ocks.org/mike/chart/)
+  * `shared.js` holds the shared color scale, data loading, selection event and legend, and `scorecard.js`, `cdf.js`, `boxplots.js` and `details.js` build the views. Each view follows the [Reusable Chart model](https://bost.ocks.org/mike/chart/)
   
 * `lib` will contain any JavaScript library you use. It currently includes D3.
 
