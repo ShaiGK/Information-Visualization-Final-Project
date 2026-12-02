@@ -391,3 +391,13 @@ h1, h2, h3 {
   line-height: 1.4;
   color: #555;
 }
+
+/* Reference list in the Acknowledgments section */
+.references {
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.references li {
+  margin-bottom: 0.4em;
+}
