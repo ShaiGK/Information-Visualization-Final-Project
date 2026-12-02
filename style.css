@@ -163,3 +163,217 @@ h1, h2, h3 {
   height: 12px;
   border-radius: 2px;
 }
+
+/* Views on the left and the details panel on the right, side by side on wide screens */
+.vis-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.views-column {
+  flex: 0 1 690px;
+  min-width: 0;
+}
+
+/* A short explanation and how-to note under each view's heading */
+.view-note {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #444;
+}
+
+/* Details panel (js/details.js). Sticky, fixed height and scrolls inside, so the views never move */
+.details-panel {
+  flex: 0 0 300px;
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  margin-top: 48px;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fafafa;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.details-panel h2 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.details-section + .details-section {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.details-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.details-head h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.details-summary,
+.details-note {
+  margin: 4px 0 6px;
+  color: #444;
+}
+
+.details-note {
+  font-style: italic;
+}
+
+.details-hints {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: #444;
+}
+
+.details-button,
+.details-close {
+  font: inherit;
+  padding: 1px 8px;
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  background: white;
+  color: #222;
+  cursor: pointer;
+}
+
+.details-button:hover,
+.details-close:hover,
+.details-button:focus-visible,
+.details-close:focus-visible {
+  border-color: #222;
+}
+
+.details-close {
+  border-radius: 50%;
+  padding: 0 6px;
+  line-height: 1.3;
+}
+
+.details-group {
+  margin: 6px 0;
+  padding: 6px 8px;
+  border: 1px solid #e2e2e2;
+  border-radius: 4px;
+  background: white;
+}
+
+.details-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.details-chips {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.details-chips li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.details-dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+
+.details-chips .details-dot {
+  margin-right: 0;
+}
+
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.details-table th,
+.details-table td {
+  padding: 3px 4px;
+  border-bottom: 1px solid #e6e6e6;
+  text-align: left;
+  vertical-align: top;
+}
+
+.details-table th {
+  font-weight: 600;
+  color: #444;
+}
+
+.details-gpu {
+  color: #555;
+}
+
+.details-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* On narrower screens the details panel goes under the views */
+@media screen and (max-width: 1060px) {
+  .vis-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .views-column {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .details-panel {
+    position: static;
+    width: 100%;
+    max-width: 650px;
+    max-height: none;
+    margin-top: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* Screenshots in the writeup */
+.writeup-figure {
+  margin: 1em 0 1.4em;
+}
+
+.writeup-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.writeup-figure-narrow img {
+  max-width: 300px;
+}
+
+.writeup-figure figcaption {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #555;
+}
