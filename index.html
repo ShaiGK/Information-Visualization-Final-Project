@@ -68,6 +68,7 @@
     <!-- View B: GPU timing CDF (js/cdf.js draws into #cdf) -->
     <section class="view-panel" aria-labelledby="cdf-title">
       <h2 id="cdf-title">B. GPU timing CDF</h2>
+      <p class="view-note">Each line is one of the 76 configurations (a device and browser), drawn from all of its GPU timing runs with the warm-up run left out. Reading left to right, a line climbs to show what share of that configuration's runs finished at or below each time, so the point where it crosses 50% is its median. A steep line means the configuration times itself the same way every run, and lines far apart are configurations the timing test can tell apart. Color is operating system, as in every view, and the time axis is logarithmic. <strong>How to use it:</strong> hover near a line for its device, browser, GPU and median time, drag across the chart to select every configuration whose median falls in that range (they are highlighted in the other views and listed in the details panel), and double click or press Escape to clear.</p>
       <div id="cdf" class="view"></div>
     </section>
 
