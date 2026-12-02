@@ -1,4 +1,10 @@
-# COSI 116A Final Project Template
+# Project Team 4: Stability and Uniqueness of WebGPU Fingerprinting Tests
+
+**Web page:** https://shaigk.github.io/Information-Visualization-Final-Project/
+
+Shai Goldberg-Kellman, Samuel Shmidman, Spencer Swickle. COSI 116A: Information Visualization, Fall 2026, Prof. Dylan Cashman, Brandeis University.
+
+## About this template
 
 This template will help you get started with your project. Please look through all these materials so you know how to organize your project.
 
