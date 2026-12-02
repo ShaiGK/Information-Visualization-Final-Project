@@ -74,6 +74,7 @@
     <!-- View C: timing box plots by OS and browser (js/boxplots.js draws into #boxplots) -->
     <section class="view-panel" aria-labelledby="boxplots-title">
       <h2 id="boxplots-title">C. Timing by operating system and browser</h2>
+      <p class="view-note">Each box gathers every visit to one operating system and browser, using the median GPU time of that visit's runs. The box covers the middle half of the visits, the dark line is the median, whiskers reach the furthest visit within 1.5 box heights, and hollow dots are visits beyond that. A short box means steady timing, and boxes that do not overlap are groups the timing test can tell apart. The time axis is logarithmic. <strong>How to use it:</strong> hover a box or a dot for exact values, click a box (or tab to it and press Enter) to select that group in every view, and look for filled dots, which mark the visits of devices selected elsewhere.</p>
       <div id="boxplots" class="view"></div>
     </section>
 
@@ -184,15 +185,40 @@
 
     <h1>Design Process</h1>
 
-    <p><em>Draft (Sprint 2). Sketches and usability-testing feedback will be added in Sprint 3.</em></p>
-
     <p>Our design starts from the task analysis. Every task asks a researcher to compare: stability against how well a test splits devices apart, or one platform's timings against another's. Following the expressiveness and effectiveness principles, we put the quantities being compared on position along a common scale, the most effective channel for quantitative data. The scorecard places each test by its two measures, and both timing views put GPU time on the same kind of axis. We use color hue for only one categorical attribute, operating system, and the same colorblind-safe Okabe-Ito palette in every view, so a color means the same thing everywhere and a reader learns it once from the shared legend above the views.</p>
 
-    <p>The design changed as the real data came in. In Sprint 1 the views were empty panels around a shared module for color and data loading, so that every view would look the same from the start. Once we plotted real timings we saw that they run from under 1 ms on Apple GPUs to over 150 ms on the Windows virtual machines, which use a software renderer. On a linear axis every group except Windows would collapse into a line at the bottom, so both timing views use a log scale. The data also showed that the first run of each visit is a slower warm-up. We drop it, because it would have made every device look less stable than it is. On the scorecard, the two baselines now have a different marker so that they do not read as tests we are evaluating.</p>
+    <h2>From sketches to a design</h2>
+
+    <p>Each of us drew three hand sketches, nine in total. Shai drew a test scorecard, a grid of every visit in time order, and columns of configurations that share a signature. Sam drew a GPU timing CDF, a t-SNE cluster map of all 800 visits, and a chart of each computer's timing in every browser. Spencer drew a stability grid of devices against tests, a ranking of tests by how many groups they split devices into, and box plots of timing for each operating system. We chose our three favorites by what Professor Solomos told us. He judges a test first by whether it is stable across runs, he reads stability from the spread and the outliers, and the charts he uses most are CDFs, box plots and scatter plots. That led us to Shai's scorecard, Sam's CDF and Spencer's box plots, which between them cover our top four tasks.</p>
+
+    <figure class="writeup-figure">
+      <div class="sketch-row">
+        <img src="images/sketch-scorecard-shai.jpg" alt="Hand sketch of the test scorecard: a scatter plot of tests by distinct results and stability, next to a grid of configurations by test">
+        <img src="images/sketch-cdf-sam.jpg" alt="Hand sketch of the GPU timing CDF for five phones, above a t-SNE cluster map colored by GPU maker">
+        <img src="images/sketch-boxplots-spencer.jpg" alt="Hand sketch of GPU dispatch time box plots in one panel per operating system, on a log axis, colored by browser">
+      </div>
+      <figcaption>Our three favorite sketches: Shai's test scorecard, Sam's GPU timing CDF and cluster map, and Spencer's box plots by operating system.</figcaption>
+    </figure>
+
+    <p>Combining the three sketches changed each of them. In the sketches every chart used color for something different: phone in the CDF, GPU maker in the cluster map and browser in the box plots. Once the views were linked, a color that changed meaning from view to view would have made the links hard to follow, so color now means operating system everywhere. The CDF grew from five phones to all 76 configurations, which is only readable because the lines are colored by operating system and selected lines stand out from the rest. We dropped the t-SNE cluster map. In our interview the reader was unsure how to read its spacing and why some points clump together, and its axes have no units, so it could not support the comparisons our tasks ask for. Our final interactive sketch joined the three views with one shared selection and a details panel.</p>
+
+    <figure class="writeup-figure">
+      <img src="images/final-interactive-sketch.png" alt="Final interactive sketch: the scorecard, the timing CDF with a brushed time range, the box plots with selected devices in color, a details panel and numbered how-to-use steps">
+      <figcaption>Our final interactive sketch from Project 4, made before the views were built.</figcaption>
+    </figure>
+
+    <p>The design changed as the real data came in. In Sprint 1 the views were empty panels around a shared module for color and data loading, so that every view would look the same from the start. Once we plotted real timings we saw that they run from under 1 ms on Apple GPUs to over 150 ms on the Windows virtual machines, which use a software renderer. On a linear axis every group except Windows would collapse into a line at the bottom, so both timing views use a log scale. The data also showed that the first run of each visit is a slower warm-up. We drop it, because it would have made every device look less stable than it is. On the scorecard, the two baselines now have a different marker so that they do not read as tests we are evaluating. The box plots changed in two ways. The final sketch drew one panel per operating system, but the Android, iOS and iPadOS panels each held a single box, so we now draw all eight groups in one panel and label the operating system under each run of boxes, which puts every group on the same axis. The sketch also drew whiskers across the full range of visits. With the real data that would let a few odd visits set the whisker ends, such as the iOS visits that read 0 ms and a handful of slow iOS and iPadOS visits, so a group with a few unusual visits would look as spread out as a group that varies throughout. We now follow Tukey's 1.5 IQR rule and draw those visits as hollow dots, so a reader can tell the two apart.</p>
 
     <p>We use two timing views because they answer different questions. The CDF shows every configuration, but 76 overlapping lines make it hard to compare whole groups. The box plots aggregate each operating system and browser into one box, which reduces clutter and makes the comparison direct: boxes that do not overlap mean the timing test can tell those groups apart, and a short box means stable timings. We chose box plots over violin plots because some groups are small (macOS Firefox has only two devices), which is too little data for a reliable density estimate. We compute the whiskers on the log scale so that they match what the eye sees on the axis.</p>
 
-    <p>The interaction follows Shneiderman's mantra: overview first, zoom and filter, then details on demand. Each view gives an overview, and tooltips give exact values. Selecting devices in any view (by brushing the CDF, clicking a box, or clicking an operating system in the legend) highlights the same devices in the other views through one shared selection event, so the views stay linked without depending on each other. Every view has a fixed size, so nothing moves while the user interacts. Next we will test the page with researchers from Professor Solomos's lab and revise it based on what they find hard to read.</p>
+    <p>The interaction follows Shneiderman's mantra: overview first, zoom and filter, then details on demand. Each view gives an overview, and tooltips give exact values. Selecting devices in any view (by brushing the CDF, clicking a box, or clicking an operating system in the legend) highlights the same devices in the other views through one shared selection event, so the views stay linked without depending on each other. The scorecard listens to the same event and recomputes every test for the selected devices, and the details panel lists them. Escape or the Clear button in the details panel returns every view to all 76 configurations. Every view has a fixed size, so nothing moves while the user interacts.</p>
+
+    <h2>Usability testing</h2>
+
+    <!-- TODO (Spencer, T1): replace this placeholder with the results of the usability test:
+         who the testers were (roles only, no names), what each was asked to do, what they found
+         hard, and what we changed in response. The test kit is in files/usability-test.md. -->
+    <p><em>We will test the page with two or three people outside our team, including researchers from Professor Solomos's lab where possible, and record here what they found hard to read and what we changed in response.</em></p>
 
 
     <h1>Conclusion</h1>
@@ -212,7 +238,7 @@
       <li><a href="https://d3js.org/">D3: Data-Driven Documents</a> by Mike Bostock.</li>
       <li>Operating system colors use the colorblind-safe palette from Okabe and Ito, <a href="https://jfly.uni-koeln.de/color/">Color Universal Design</a>.</li>
       <li>The box plot whiskers follow Tukey's 1.5 IQR rule (J. W. Tukey, <em>Exploratory Data Analysis</em>, 1977).</li>
-      <li>Spencer used Claude (Anthropic) to help write the box plots (<code>js/boxplots.js</code>), the shared legend and selection event (<code>js/shared.js</code>) and the Design Process draft.</li>
+      <li>Spencer used Claude (Anthropic) to help write the box plots (<code>js/boxplots.js</code>), the shared legend and selection event (<code>js/shared.js</code>), the explanation note for the box plots, the Design Process section and the usability test kit (<code>files/usability-test.md</code>).</li>
     </ul>
     
   </div>

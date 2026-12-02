@@ -367,6 +367,20 @@ h1, h2, h3 {
   border-radius: 4px;
 }
 
+/* Three sketch photos side by side in the Design Process section */
+.sketch-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.writeup-figure .sketch-row img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background: #f4f4f4;
+}
+
 .writeup-figure-narrow img {
   max-width: 300px;
 }
