@@ -474,124 +474,124 @@ h1, h2, h3 {
 }
 
 /* GPU timing CDF */
-#cdf .lines path.faded {
+.cdf-chart .lines path.faded {
   stroke: #d0d0d0;
 }
 
-#cdf .brush .selection {
+.cdf-chart .brush .selection {
   fill: #444;
   stroke: #444;
 }
 
-#cdf .hover-dot {
+.cdf-chart .hover-dot {
   fill: white;
 }
 
 /* Box plots */
-#boxplots .box-count {
+.boxplots-chart .box-count {
   fill: #777;
 }
 
-#boxplots .hit {
+.boxplots-chart .hit {
   fill: transparent;
 }
 
-#boxplots .whisker,
-#boxplots .cap {
+.boxplots-chart .whisker,
+.boxplots-chart .cap {
   stroke: #555;
 }
 
-#boxplots .median {
+.boxplots-chart .median {
   stroke: #222;
 }
 
-#boxplots .box.faded .iqr {
+.boxplots-chart .box.faded .iqr {
   fill: #e4e4e4;
   stroke: #c8c8c8;
 }
 
-#boxplots .box.faded .whisker,
-#boxplots .box.faded .cap {
+.boxplots-chart .box.faded .whisker,
+.boxplots-chart .box.faded .cap {
   stroke: #c8c8c8;
 }
 
-#boxplots .box.faded .median {
+.boxplots-chart .box.faded .median {
   stroke: #aaa;
 }
 
-#boxplots .box.hovered .iqr {
+.boxplots-chart .box.hovered .iqr {
   stroke: #000;
 }
 
-#boxplots .dots .outlier {
+.boxplots-chart .dots .outlier {
   fill: white;
 }
 
-#boxplots .dots .outlier.faded {
+.boxplots-chart .dots .outlier.faded {
   stroke: #c8c8c8;
 }
 
-#boxplots .dots .filled {
+.boxplots-chart .dots .filled {
   stroke: white;
 }
 
 /* Test scorecard */
-#scorecard .worth-region {
+.scorecard-chart .worth-region {
   fill: #2a7f62;
   stroke: #2a7f62;
 }
 
-#scorecard .worth-label,
-#scorecard .scorecard-subtitle.recomputed {
+.scorecard-chart .worth-label,
+.scorecard-chart .scorecard-subtitle.recomputed {
   fill: #1d5e48;
 }
 
-#scorecard .scorecard-subtitle.empty {
+.scorecard-chart .scorecard-subtitle.empty {
   fill: #b45309;
 }
 
-#scorecard .focus-ring {
+.scorecard-chart .focus-ring {
   stroke: #1d5e48;
 }
 
-#scorecard .hit {
+.scorecard-chart .hit {
   fill: transparent;
 }
 
-#scorecard circle.mark,
-#scorecard .legend-test {
+.scorecard-chart circle.mark,
+.scorecard-chart .legend-test {
   fill: #4a5568;
 }
 
-#scorecard path.mark,
-#scorecard .legend-baseline {
+.scorecard-chart path.mark,
+.scorecard-chart .legend-baseline {
   fill: white;
 }
 
-#scorecard .mark,
-#scorecard .legend-test {
+.scorecard-chart .mark,
+.scorecard-chart .legend-test {
   stroke: white;
 }
 
-#scorecard .point.baseline .mark,
-#scorecard .legend-baseline {
+.scorecard-chart .point.baseline .mark,
+.scorecard-chart .legend-baseline {
   stroke: #4a5568;
 }
 
-#scorecard .point.hovered .mark {
+.scorecard-chart .point.hovered .mark {
   stroke: #000;
 }
 
-#scorecard .ghosts line,
-#scorecard .ghosts circle,
-#scorecard .legend-all {
+.scorecard-chart .ghosts line,
+.scorecard-chart .ghosts circle,
+.scorecard-chart .legend-all {
   stroke: #9aa3af;
 }
 
-#scorecard .annotations text {
+.scorecard-chart .annotations text {
   fill: #5b4636;
 }
 
-#scorecard .annotations line {
+.scorecard-chart .annotations line {
   stroke: #a08b7a;
 }

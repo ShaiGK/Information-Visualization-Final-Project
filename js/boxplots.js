@@ -115,7 +115,7 @@
           cursor += slot;
         });
 
-        const svg = container.append("svg")
+        const svg = container.append("svg").attr("class", "boxplots-chart")
           .attr("viewBox", `0 0 ${width} ${height}`)
           .attr("width", width)
           .attr("height", height)

@@ -105,7 +105,7 @@
           return { test: t.test, label: t.label, baseline: t.baseline, all, cur: all };
         });
 
-        const svg = container.append("svg")
+        const svg = container.append("svg").attr("class", "scorecard-chart")
           .attr("viewBox", `0 0 ${width} ${height}`)
           .attr("width", width)
           .attr("height", height)

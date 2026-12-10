@@ -57,7 +57,7 @@
         const xTicks = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200];
         const yTicks = [0, 0.25, 0.5, 0.75, 1];
 
-        const svg = container.append("svg")
+        const svg = container.append("svg").attr("class", "cdf-chart")
           .attr("viewBox", `0 0 ${width} ${height}`)
           .attr("width", width)
           .attr("height", height)
