@@ -1,49 +1,3 @@
-/* Colors used by the visualizations. js/shared.js reads these with shared.color(), so every
-   color is defined here once instead of in the JavaScript. */
-:root {
-  /* Operating systems: Okabe-Ito colorblind-safe palette (https://jfly.uni-koeln.de/color/) */
-  --color-os-android: #009E73;
-  --color-os-ios: #0072B2;
-  --color-os-ipados: #56B4E9;
-  --color-os-macos: #CC79A7;
-  --color-os-windows: #E69F00;
-  --color-os-unknown: #999999;
-
-  /* Text and chart frame */
-  --color-surface: white;
-  --color-text: #222;
-  --color-text-secondary: #555;
-  --color-text-muted: #666;
-  --color-text-faint: #777;
-  --color-axis-text: #444;
-  --color-axis-line: #888;
-  --color-grid: #eee;
-  --color-grid-minor: #f3f3f3;
-  --color-legend-border: #ddd;
-  --color-hover: #000;
-  --color-error: #b00020;
-  --color-brush: #444;
-
-  /* Tooltips */
-  --color-tooltip-bg: rgba(255,255,255,0.97);
-  --color-tooltip-shadow: rgba(0,0,0,0.2);
-
-  /* Items outside the current selection */
-  --color-faded: #d0d0d0;
-  --color-faded-outline: #c8c8c8;
-  --color-faded-fill: #e4e4e4;
-  --color-faded-whisker: #aaa;
-
-  /* Test scorecard */
-  --color-good: #2a7f62;
-  --color-good-text: #1d5e48;
-  --color-point: #4a5568;
-  --color-baseline: #9aa3af;
-  --color-warning: #b45309;
-  --color-annotation: #5b4636;
-  --color-annotation-line: #a08b7a;
-}
-
 /* General formatting */
 body {
 	padding: 0 10px;
@@ -446,4 +400,198 @@ h1, h2, h3 {
 
 .references li {
   margin-bottom: 0.4em;
+}
+
+/* Chart colors. The JavaScript sets class names; every fixed color lives here. Only the
+   operating system colors come from the shared d3 color scale in js/shared.js, because they
+   encode data. */
+.chart-bg,
+.scorecard-bg {
+  fill: white;
+}
+
+.cdf-title,
+.boxplots-title,
+.scorecard-title,
+.axis-label,
+.legend text,
+.box-labels text,
+.os-labels text,
+.point-label {
+  fill: #222;
+}
+
+.cdf-subtitle,
+.boxplots-subtitle,
+.scorecard-subtitle {
+  fill: #555;
+}
+
+.cdf-footnote,
+.boxplots-footnote,
+.scorecard-footnote {
+  fill: #666;
+}
+
+.axis text {
+  fill: #444;
+}
+
+.axis path,
+.axis line,
+.x-baseline {
+  stroke: #888;
+}
+
+.grid line {
+  stroke: #eee;
+}
+
+.grid line.v {
+  stroke: #f3f3f3;
+}
+
+.legend-bg {
+  fill: white;
+  stroke: #ddd;
+}
+
+.load-error {
+  color: #b00020;
+}
+
+.cdf-tooltip,
+.boxplots-tooltip,
+.scorecard-tooltip {
+  background: rgba(255,255,255,0.97);
+  border: 1px solid #888;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  color: #222;
+}
+
+.tooltip-note {
+  color: #555;
+}
+
+/* GPU timing CDF */
+#cdf .lines path.faded {
+  stroke: #d0d0d0;
+}
+
+#cdf .brush .selection {
+  fill: #444;
+  stroke: #444;
+}
+
+#cdf .hover-dot {
+  fill: white;
+}
+
+/* Box plots */
+#boxplots .box-count {
+  fill: #777;
+}
+
+#boxplots .hit {
+  fill: transparent;
+}
+
+#boxplots .whisker,
+#boxplots .cap {
+  stroke: #555;
+}
+
+#boxplots .median {
+  stroke: #222;
+}
+
+#boxplots .box.faded .iqr {
+  fill: #e4e4e4;
+  stroke: #c8c8c8;
+}
+
+#boxplots .box.faded .whisker,
+#boxplots .box.faded .cap {
+  stroke: #c8c8c8;
+}
+
+#boxplots .box.faded .median {
+  stroke: #aaa;
+}
+
+#boxplots .box.hovered .iqr {
+  stroke: #000;
+}
+
+#boxplots .dots .outlier {
+  fill: white;
+}
+
+#boxplots .dots .outlier.faded {
+  stroke: #c8c8c8;
+}
+
+#boxplots .dots .filled {
+  stroke: white;
+}
+
+/* Test scorecard */
+#scorecard .worth-region {
+  fill: #2a7f62;
+  stroke: #2a7f62;
+}
+
+#scorecard .worth-label,
+#scorecard .scorecard-subtitle.recomputed {
+  fill: #1d5e48;
+}
+
+#scorecard .scorecard-subtitle.empty {
+  fill: #b45309;
+}
+
+#scorecard .focus-ring {
+  stroke: #1d5e48;
+}
+
+#scorecard .hit {
+  fill: transparent;
+}
+
+#scorecard circle.mark,
+#scorecard .legend-test {
+  fill: #4a5568;
+}
+
+#scorecard path.mark,
+#scorecard .legend-baseline {
+  fill: white;
+}
+
+#scorecard .mark,
+#scorecard .legend-test {
+  stroke: white;
+}
+
+#scorecard .point.baseline .mark,
+#scorecard .legend-baseline {
+  stroke: #4a5568;
+}
+
+#scorecard .point.hovered .mark {
+  stroke: #000;
+}
+
+#scorecard .ghosts line,
+#scorecard .ghosts circle,
+#scorecard .legend-all {
+  stroke: #9aa3af;
+}
+
+#scorecard .annotations text {
+  fill: #5b4636;
+}
+
+#scorecard .annotations line {
+  stroke: #a08b7a;
 }

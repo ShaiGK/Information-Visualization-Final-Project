@@ -17,23 +17,16 @@
 
   // Okabe-Ito colorblind-safe palette (https://jfly.uni-koeln.de/color/). iOS and iPadOS share
   // a blue family on purpose, since both are Apple mobile platforms, but differ in lightness.
-  // Every color is defined once in style.css (:root custom properties); this reads them so no
-  // color is hard-coded in JavaScript.
-  const rootStyle = getComputedStyle(document.documentElement);
-  function color(name) {
-    return rootStyle.getPropertyValue(name).trim();
-  }
-
   const OS_COLORS = {
-    Android: color("--color-os-android"), // bluish green
-    iOS:     color("--color-os-ios"),     // blue
-    iPadOS:  color("--color-os-ipados"),  // sky blue
-    macOS:   color("--color-os-macos"),   // reddish purple
-    Windows: color("--color-os-windows")  // orange
+    Android: "#009E73", // bluish green
+    iOS:     "#0072B2", // blue
+    iPadOS:  "#56B4E9", // sky blue
+    macOS:   "#CC79A7", // reddish purple
+    Windows: "#E69F00"  // orange
   };
 
   // Gray for any value not listed above, so a new or mislabeled OS stands out.
-  const UNKNOWN_COLOR = color("--color-os-unknown");
+  const UNKNOWN_COLOR = "#999999";
 
   const osColor = d3.scaleOrdinal()
     .domain(OS_ORDER)
@@ -145,7 +138,6 @@
   window.shared = {
     OS_ORDER,
     osColor,
-    color,
     loadData,
     select,
     onSelect,
