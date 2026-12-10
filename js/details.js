@@ -191,7 +191,7 @@
     renderSelection();
   }).catch(err => {
     console.error("Details panel could not load data/views.json", err);
-    target.append("p").style("color", "#b00020")
+    target.append("p").style("color", shared.color("--color-error"))
       .text("The details panel could not load its data.");
   });
 

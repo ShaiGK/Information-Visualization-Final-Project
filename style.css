@@ -1,3 +1,49 @@
+/* Colors used by the visualizations. js/shared.js reads these with shared.color(), so every
+   color is defined here once instead of in the JavaScript. */
+:root {
+  /* Operating systems: Okabe-Ito colorblind-safe palette (https://jfly.uni-koeln.de/color/) */
+  --color-os-android: #009E73;
+  --color-os-ios: #0072B2;
+  --color-os-ipados: #56B4E9;
+  --color-os-macos: #CC79A7;
+  --color-os-windows: #E69F00;
+  --color-os-unknown: #999999;
+
+  /* Text and chart frame */
+  --color-surface: white;
+  --color-text: #222;
+  --color-text-secondary: #555;
+  --color-text-muted: #666;
+  --color-text-faint: #777;
+  --color-axis-text: #444;
+  --color-axis-line: #888;
+  --color-grid: #eee;
+  --color-grid-minor: #f3f3f3;
+  --color-legend-border: #ddd;
+  --color-hover: #000;
+  --color-error: #b00020;
+  --color-brush: #444;
+
+  /* Tooltips */
+  --color-tooltip-bg: rgba(255,255,255,0.97);
+  --color-tooltip-shadow: rgba(0,0,0,0.2);
+
+  /* Items outside the current selection */
+  --color-faded: #d0d0d0;
+  --color-faded-outline: #c8c8c8;
+  --color-faded-fill: #e4e4e4;
+  --color-faded-whisker: #aaa;
+
+  /* Test scorecard */
+  --color-good: #2a7f62;
+  --color-good-text: #1d5e48;
+  --color-point: #4a5568;
+  --color-baseline: #9aa3af;
+  --color-warning: #b45309;
+  --color-annotation: #5b4636;
+  --color-annotation-line: #a08b7a;
+}
+
 /* General formatting */
 body {
 	padding: 0 10px;

@@ -115,12 +115,12 @@
           .style("font-family", "inherit");
 
         svg.append("rect").attr("class", "scorecard-bg")
-          .attr("width", width).attr("height", height).attr("fill", "white");
+          .attr("width", width).attr("height", height).attr("fill", shared.color("--color-surface"));
 
         // Title and a subtitle that also reports what the chart is computed over.
         svg.append("text").attr("class", "scorecard-title")
           .attr("x", margin.left).attr("y", 24)
-          .attr("font-size", 17).attr("font-weight", 600).attr("fill", "#222")
+          .attr("font-size", 17).attr("font-weight", 600).attr("fill", shared.color("--color-text"))
           .text("Test scorecard");
         const subtitle = svg.append("text").attr("class", "scorecard-subtitle")
           .attr("x", margin.left).attr("y", 44)
@@ -135,12 +135,12 @@
           .attr("class", "h")
           .attr("x1", 0).attr("x2", innerW)
           .attr("y1", d => y(d)).attr("y2", d => y(d))
-          .attr("stroke", "#eee");
+          .attr("stroke", shared.color("--color-grid"));
         grid.selectAll("line.v").data(xTicks).join("line")
           .attr("class", "v")
           .attr("x1", d => x(d)).attr("x2", d => x(d))
           .attr("y1", 0).attr("y2", innerH)
-          .attr("stroke", "#f3f3f3");
+          .attr("stroke", shared.color("--color-grid-minor"));
 
         // Shaded "worth writing up" region in the top right.
         const regionX = x(thresholds.distinct);
@@ -148,13 +148,13 @@
         g.append("rect").attr("class", "worth-region")
           .attr("x", regionX).attr("y", 0)
           .attr("width", innerW - regionX).attr("height", regionY)
-          .attr("fill", "#2a7f62").attr("fill-opacity", 0.1)
-          .attr("stroke", "#2a7f62").attr("stroke-opacity", 0.5)
+          .attr("fill", shared.color("--color-good")).attr("fill-opacity", 0.1)
+          .attr("stroke", shared.color("--color-good")).attr("stroke-opacity", 0.5)
           .attr("stroke-dasharray", "5 4");
         g.append("text").attr("class", "worth-label")
           .attr("x", innerW - 8).attr("y", 16)
           .attr("text-anchor", "end")
-          .attr("font-size", 12).attr("font-weight", 600).attr("fill", "#1d5e48")
+          .attr("font-size", 12).attr("font-weight", 600).attr("fill", shared.color("--color-good-text"))
           .text("Worth writing up");
 
         // Axes.
@@ -169,17 +169,17 @@
         // Axis labels.
         svg.append("text").attr("class", "x-label")
           .attr("x", margin.left + innerW / 2).attr("y", height - 30)
-          .attr("text-anchor", "middle").attr("font-size", 13).attr("fill", "#222")
+          .attr("text-anchor", "middle").attr("font-size", 13).attr("fill", shared.color("--color-text"))
           .text("Distinct results across configurations (log scale; more = splits devices better)");
         svg.append("text").attr("class", "y-label")
           .attr("transform", `translate(18,${margin.top + innerH / 2}) rotate(-90)`)
-          .attr("text-anchor", "middle").attr("font-size", 13).attr("fill", "#222")
+          .attr("text-anchor", "middle").attr("font-size", 13).attr("fill", shared.color("--color-text"))
           .text("Configurations stable on every visit (%)");
 
         // Footnote that says how the shaded region is defined.
         svg.append("text").attr("class", "scorecard-footnote")
           .attr("x", margin.left).attr("y", height - 10)
-          .attr("font-size", 11).attr("fill", "#666")
+          .attr("font-size", 11).attr("fill", shared.color("--color-text-muted"))
           .text(`Shaded region: at least ${thresholds.distinct} distinct results and at least ` +
                 `${thresholds.stable}% of configurations stable (our cutoffs).`);
 
@@ -187,18 +187,18 @@
         const legend = g.append("g").attr("class", "legend")
           .attr("transform", `translate(${innerW - 210},${innerH - 76})`);
         legend.append("rect").attr("x", -8).attr("y", -10).attr("width", 214).attr("height", 70)
-          .attr("fill", "white").attr("fill-opacity", 0.9).attr("stroke", "#ddd");
+          .attr("fill", shared.color("--color-surface")).attr("fill-opacity", 0.9).attr("stroke", shared.color("--color-legend-border"));
         legend.append("circle").attr("cx", 4).attr("cy", 4).attr("r", pointRadius - 1)
-          .attr("fill", "#4a5568").attr("stroke", "white").attr("stroke-width", 1.5);
-        legend.append("text").attr("x", 20).attr("y", 8).attr("font-size", 12).attr("fill", "#222")
+          .attr("fill", shared.color("--color-point")).attr("stroke", shared.color("--color-surface")).attr("stroke-width", 1.5);
+        legend.append("text").attr("x", 20).attr("y", 8).attr("font-size", 12).attr("fill", shared.color("--color-text"))
           .text("A WebGPU test we evaluate");
         legend.append("path").attr("transform", "translate(4,26)")
-          .attr("d", diamond()).attr("fill", "white").attr("stroke", "#4a5568").attr("stroke-width", 2);
-        legend.append("text").attr("x", 20).attr("y", 30).attr("font-size", 12).attr("fill", "#222")
+          .attr("d", diamond()).attr("fill", shared.color("--color-surface")).attr("stroke", shared.color("--color-point")).attr("stroke-width", 2);
+        legend.append("text").attr("x", 20).attr("y", 30).attr("font-size", 12).attr("fill", shared.color("--color-text"))
           .text("Baseline we compare against");
         legend.append("circle").attr("cx", 4).attr("cy", 48).attr("r", pointRadius - 2)
-          .attr("fill", "none").attr("stroke", "#9aa3af").attr("stroke-dasharray", "2 2");
-        legend.append("text").attr("x", 20).attr("y", 52).attr("font-size", 12).attr("fill", "#222")
+          .attr("fill", "none").attr("stroke", shared.color("--color-baseline")).attr("stroke-dasharray", "2 2");
+        legend.append("text").attr("x", 20).attr("y", 52).attr("font-size", 12).attr("fill", shared.color("--color-text"))
           .text("All configurations (during a selection)");
 
         // Annotations of key findings (V7), shown only when all configurations are in view.
@@ -210,10 +210,10 @@
         // during a selection so the reader can see how much the selection moved it.
         const ghosts = g.append("g").attr("class", "ghosts").style("pointer-events", "none");
         const ghostLines = ghosts.selectAll("line").data(points, d => d.test).join("line")
-          .attr("stroke", "#9aa3af").attr("stroke-width", 1).attr("stroke-dasharray", "3 3");
+          .attr("stroke", shared.color("--color-baseline")).attr("stroke-width", 1).attr("stroke-dasharray", "3 3");
         const ghostMarks = ghosts.selectAll("circle").data(points, d => d.test).join("circle")
           .attr("r", pointRadius - 2)
-          .attr("fill", "none").attr("stroke", "#9aa3af").attr("stroke-dasharray", "2 2")
+          .attr("fill", "none").attr("stroke", shared.color("--color-baseline")).attr("stroke-dasharray", "2 2")
           .attr("cx", d => x(d.all.distinct)).attr("cy", d => y(d.all.stable));
 
         // Tooltip (details on demand). Positioned over the container, never changes layout.
@@ -224,13 +224,13 @@
           .style("display", "none")
           .style("max-width", "250px")
           .style("padding", "8px 10px")
-          .style("background", "rgba(255,255,255,0.97)")
-          .style("border", "1px solid #888")
+          .style("background", shared.color("--color-tooltip-bg"))
+          .style("border", "1px solid " + shared.color("--color-axis-line"))
           .style("border-radius", "4px")
-          .style("box-shadow", "0 2px 6px rgba(0,0,0,0.2)")
+          .style("box-shadow", "0 2px 6px " + shared.color("--color-tooltip-shadow"))
           .style("font-size", "13px")
           .style("line-height", "1.35")
-          .style("color", "#222")
+          .style("color", shared.color("--color-text"))
           .style("z-index", 10);
 
         function tooltipHtml(d) {
@@ -246,10 +246,10 @@
             `Distinct results: <strong>${s.distinct}</strong><br>` +
             `Stable on every visit: <strong>${s.stable}%</strong> (${s.stableCount} of ${s.n})<br>`;
           if (s !== d.all) {
-            html += `<span style="color:#555">All configurations: ${d.all.distinct} results, ` +
+            html += `<span style="color:${shared.color("--color-text-secondary")}">All configurations: ${d.all.distinct} results, ` +
               `${d.all.stable}% stable</span><br>`;
           }
-          html += `<em>${verdict}</em><br><span style="color:#555">Click to list devices by result.</span>`;
+          html += `<em>${verdict}</em><br><span style="color:${shared.color("--color-text-secondary")}">Click to list devices by result.</span>`;
           return html;
         }
 
@@ -282,27 +282,27 @@
         // Ring around the focused (clicked) test.
         pts.append("circle").attr("class", "focus-ring")
           .attr("r", pointRadius + 5)
-          .attr("fill", "none").attr("stroke", "#1d5e48").attr("stroke-width", 2.5);
+          .attr("fill", "none").attr("stroke", shared.color("--color-good-text")).attr("stroke-width", 2.5);
 
         // Ours are filled circles, baselines are hollow diamonds.
         pts.filter(d => !d.baseline).append("circle").attr("class", "mark")
           .attr("r", pointRadius)
-          .attr("fill", "#4a5568").attr("fill-opacity", 0.85);
+          .attr("fill", shared.color("--color-point")).attr("fill-opacity", 0.85);
         pts.filter(d => d.baseline).append("path").attr("class", "mark")
           .attr("d", diamond())
-          .attr("fill", "white");
+          .attr("fill", shared.color("--color-surface"));
 
         // Bigger invisible target so the points are easy to hover and click.
         pts.append("circle").attr("class", "hit").attr("r", 14).attr("fill", "transparent");
 
         const labels = pts.append("text").attr("class", "point-label")
-          .attr("font-size", 12).attr("fill", "#222")
+          .attr("font-size", 12).attr("fill", shared.color("--color-text"))
           .style("pointer-events", "none");
 
         let hovered = null;
         function restyleMarks() {
           pts.select(".mark")
-            .attr("stroke", d => d === hovered ? "#000" : (d.baseline ? "#4a5568" : "white"))
+            .attr("stroke", d => d === hovered ? shared.color("--color-hover") : (d.baseline ? shared.color("--color-point") : shared.color("--color-surface")))
             .attr("stroke-width", d => d === hovered ? 3 : (d.baseline ? 2 : 1.5));
           pts.select(".focus-ring").style("display", d => d.test === focused ? null : "none");
           pts.attr("aria-pressed", d => d.test === focused ? "true" : "false");
@@ -431,14 +431,14 @@
           points.forEach(d => { d.cur = active ? testStats(d.test, subset) : d.all; });
 
           if (active) {
-            subtitle.attr("fill", "#1d5e48").attr("font-weight", 600)
+            subtitle.attr("fill", shared.color("--color-good-text")).attr("font-weight", 600)
               .text(`Recomputed for the ${subset.length} selected configuration${subset.length === 1 ? "" : "s"} ` +
                     `(dashed circles: all ${configs.length}). Esc clears.`);
           } else if (selected) {
-            subtitle.attr("fill", "#b45309").attr("font-weight", 400)
+            subtitle.attr("fill", shared.color("--color-warning")).attr("font-weight", 400)
               .text(`The selection has no configurations, so all ${configs.length} are shown.`);
           } else {
-            subtitle.attr("fill", "#555").attr("font-weight", 400)
+            subtitle.attr("fill", shared.color("--color-text-secondary")).attr("font-weight", 400)
               .text("Each point is one WebGPU test. Top right = stable and good at telling devices apart.");
           }
 
@@ -470,7 +470,7 @@
     // from the data, so they stay correct if views.json is rebuilt.
     function drawAnnotations(group, points, x, y) {
       const byId = Object.fromEntries(points.map(d => [d.test, d]));
-      const style = sel => sel.attr("font-size", 11.5).attr("fill", "#5b4636").attr("font-style", "italic");
+      const style = sel => sel.attr("font-size", 11.5).attr("fill", shared.color("--color-annotation")).attr("font-style", "italic");
 
       // FingerprintJS: the existing tool is far less stable than our tests.
       const fp = byId.fpjs_visitor;
@@ -480,7 +480,7 @@
         const changed = fp.all.n - fp.all.stableCount;
         group.append("line")
           .attr("x1", px - 10).attr("y1", py - 10).attr("x2", px - 40).attr("y2", py - 30)
-          .attr("stroke", "#a08b7a");
+          .attr("stroke", shared.color("--color-annotation-line"));
         const text = group.append("text").attr("text-anchor", "end")
           .attr("x", px - 44).attr("y", py - 44).call(style);
         text.append("tspan").text("FingerprintJS gives a new ID between visits");
@@ -497,7 +497,7 @@
         const textY = y(75);
         group.append("line")
           .attr("x1", midX).attr("y1", topY).attr("x2", midX).attr("y2", textY - 13)
-          .attr("stroke", "#a08b7a");
+          .attr("stroke", shared.color("--color-annotation-line"));
         const text = group.append("text").attr("x", 10).attr("y", textY).call(style);
         text.append("tspan").text(`Always stable, but only ${a.all.distinct} or ${b.all.distinct} results,`);
         text.append("tspan").attr("x", 10).attr("dy", 14).text("so they barely split devices apart.");
@@ -510,8 +510,8 @@
     }
 
     function styleAxis(axisGroup) {
-      axisGroup.selectAll("text").attr("font-size", 12).attr("fill", "#444");
-      axisGroup.selectAll("path, line").attr("stroke", "#888");
+      axisGroup.selectAll("text").attr("font-size", 12).attr("fill", shared.color("--color-axis-text"));
+      axisGroup.selectAll("path, line").attr("stroke", shared.color("--color-axis-line"));
     }
 
     chart.width = function (_) {
@@ -581,7 +581,7 @@
       // Most likely cause: the page was opened as a file instead of through a local web server.
       console.error("Scorecard could not load data/views.json", err);
       target.append("p")
-        .style("color", "#b00020")
+        .style("color", shared.color("--color-error"))
         .text("The scorecard could not load its data. Serve the page with a local web server " +
               "(for example python3 -m http.server 8000) and reload.");
     });

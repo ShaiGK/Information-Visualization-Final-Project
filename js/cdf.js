@@ -66,15 +66,15 @@
           .style("display", "block")
           .style("font-family", "inherit");
 
-        svg.append("rect").attr("width", width).attr("height", height).attr("fill", "white");
+        svg.append("rect").attr("width", width).attr("height", height).attr("fill", shared.color("--color-surface"));
 
         svg.append("text").attr("class", "cdf-title")
           .attr("x", margin.left).attr("y", 24)
-          .attr("font-size", 17).attr("font-weight", 600).attr("fill", "#222")
+          .attr("font-size", 17).attr("font-weight", 600).attr("fill", shared.color("--color-text"))
           .text("GPU timing by configuration");
         svg.append("text").attr("class", "cdf-subtitle")
           .attr("x", margin.left).attr("y", 44)
-          .attr("font-size", 12.5).attr("fill", "#555")
+          .attr("font-size", 12.5).attr("fill", shared.color("--color-text-secondary"))
           .text("Each line is one device and browser. Steep = stable timing. Far apart = easy to tell apart.");
 
         const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
@@ -84,11 +84,11 @@
         grid.selectAll("line.h").data(yTicks).join("line")
           .attr("x1", 0).attr("x2", innerW)
           .attr("y1", d => y(d)).attr("y2", d => y(d))
-          .attr("stroke", "#eee");
+          .attr("stroke", shared.color("--color-grid"));
         grid.selectAll("line.v").data(xTicks).join("line")
           .attr("x1", d => x(d)).attr("x2", d => x(d))
           .attr("y1", 0).attr("y2", innerH)
-          .attr("stroke", "#f3f3f3");
+          .attr("stroke", shared.color("--color-grid-minor"));
 
         g.append("g").attr("transform", `translate(0,${innerH})`)
           .call(d3.axisBottom(x).tickValues(xTicks).tickFormat(d3.format("~g")))
@@ -99,15 +99,15 @@
 
         svg.append("text")
           .attr("x", margin.left + innerW / 2).attr("y", height - 30)
-          .attr("text-anchor", "middle").attr("font-size", 13).attr("fill", "#222")
+          .attr("text-anchor", "middle").attr("font-size", 13).attr("fill", shared.color("--color-text"))
           .text("GPU dispatch time (ms, log scale)");
         svg.append("text")
           .attr("transform", `translate(18,${margin.top + innerH / 2}) rotate(-90)`)
-          .attr("text-anchor", "middle").attr("font-size", 13).attr("fill", "#222")
+          .attr("text-anchor", "middle").attr("font-size", 13).attr("fill", shared.color("--color-text"))
           .text("Share of timings at or below this time");
         svg.append("text").attr("class", "cdf-footnote")
           .attr("x", margin.left).attr("y", height - 10)
-          .attr("font-size", 11).attr("fill", "#666")
+          .attr("font-size", 11).attr("fill", shared.color("--color-text-muted"))
           .text("Drag across the chart to select devices by median time. Double-click or Esc to clear.");
 
         // One line per configuration, from its quantiles.
@@ -130,8 +130,8 @@
           .on("brush end", brushed);
         const brushG = g.append("g").attr("class", "brush").call(brush);
         brushG.select(".selection")
-          .attr("fill", "#444").attr("fill-opacity", 0.06)
-          .attr("stroke", "#444").attr("stroke-dasharray", "4 3");
+          .attr("fill", shared.color("--color-brush")).attr("fill-opacity", 0.06)
+          .attr("stroke", shared.color("--color-brush")).attr("stroke-dasharray", "4 3");
         // Double-click clears, as in d3's brush examples.
         brushG.on("dblclick", () => brushG.call(brush.move, null));
 
@@ -151,7 +151,7 @@
 
         // Mouse position readout line for hover, under the tooltip.
         const hoverDot = g.append("circle").attr("r", 4.5)
-          .attr("fill", "white").attr("stroke-width", 2)
+          .attr("fill", shared.color("--color-surface")).attr("stroke-width", 2)
           .style("pointer-events", "none").style("display", "none");
 
         // Color legend in the empty upper left, read from the shared color scale.
@@ -159,12 +159,12 @@
           .style("pointer-events", "none");
         legend.append("rect").attr("x", -6).attr("y", -8)
           .attr("width", 96).attr("height", shared.OS_ORDER.length * 18 + 6)
-          .attr("fill", "white").attr("fill-opacity", 0.85).attr("stroke", "#ddd");
+          .attr("fill", shared.color("--color-surface")).attr("fill-opacity", 0.85).attr("stroke", shared.color("--color-legend-border"));
         const item = legend.selectAll("g.item").data(shared.OS_ORDER).join("g")
           .attr("class", "item").attr("transform", (d, i) => `translate(0,${i * 18 + 2})`);
         item.append("line").attr("x1", 0).attr("x2", 18)
           .attr("stroke", d => shared.osColor(d)).attr("stroke-width", 3);
-        item.append("text").attr("x", 24).attr("y", 4).attr("font-size", 12).attr("fill", "#222")
+        item.append("text").attr("x", 24).attr("y", 4).attr("font-size", 12).attr("fill", shared.color("--color-text"))
           .text(d => d);
 
         // Tooltip, same look as the scorecard's.
@@ -175,13 +175,13 @@
           .style("display", "none")
           .style("max-width", "250px")
           .style("padding", "8px 10px")
-          .style("background", "rgba(255,255,255,0.97)")
-          .style("border", "1px solid #888")
+          .style("background", shared.color("--color-tooltip-bg"))
+          .style("border", "1px solid " + shared.color("--color-axis-line"))
           .style("border-radius", "4px")
-          .style("box-shadow", "0 2px 6px rgba(0,0,0,0.2)")
+          .style("box-shadow", "0 2px 6px " + shared.color("--color-tooltip-shadow"))
           .style("font-size", "13px")
           .style("line-height", "1.35")
-          .style("color", "#222")
+          .style("color", shared.color("--color-text"))
           .style("z-index", 10);
 
         function tooltipHtml(d) {
@@ -251,7 +251,7 @@
         // Selected lines in color, the rest faded gray. The hovered line is thicker and on top.
         restyle = function () {
           lines
-            .attr("stroke", d => isSelected(d) ? shared.osColor(d.os) : "#d0d0d0")
+            .attr("stroke", d => isSelected(d) ? shared.osColor(d.os) : shared.color("--color-faded"))
             .attr("stroke-opacity", d => isSelected(d) ? 0.85 : 0.6)
             .attr("stroke-width", d => d === hovered ? 3.5 : (selected && isSelected(d) ? 2 : 1.4));
           // Faded lines first, then selected, then the hovered line, so the important ones are on top.
@@ -263,8 +263,8 @@
     }
 
     function styleAxis(axisGroup) {
-      axisGroup.selectAll("text").attr("font-size", 12).attr("fill", "#444");
-      axisGroup.selectAll("path, line").attr("stroke", "#888");
+      axisGroup.selectAll("text").attr("font-size", 12).attr("fill", shared.color("--color-axis-text"));
+      axisGroup.selectAll("path, line").attr("stroke", shared.color("--color-axis-line"));
     }
 
     chart.width = function (_) {
@@ -322,7 +322,7 @@
     }).catch(err => {
       console.error("CDF could not load data/views.json", err);
       target.append("p")
-        .style("color", "#b00020")
+        .style("color", shared.color("--color-error"))
         .text("The timing chart could not load its data. Serve the page with a local web server " +
               "(for example python3 -m http.server 8000) and reload.");
     });
