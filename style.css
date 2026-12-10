@@ -401,3 +401,197 @@ h1, h2, h3 {
 .references li {
   margin-bottom: 0.4em;
 }
+
+/* Chart colors. The JavaScript sets class names; every fixed color lives here. Only the
+   operating system colors come from the shared d3 color scale in js/shared.js, because they
+   encode data. */
+.chart-bg,
+.scorecard-bg {
+  fill: white;
+}
+
+.cdf-title,
+.boxplots-title,
+.scorecard-title,
+.axis-label,
+.legend text,
+.box-labels text,
+.os-labels text,
+.point-label {
+  fill: #222;
+}
+
+.cdf-subtitle,
+.boxplots-subtitle,
+.scorecard-subtitle {
+  fill: #555;
+}
+
+.cdf-footnote,
+.boxplots-footnote,
+.scorecard-footnote {
+  fill: #666;
+}
+
+.axis text {
+  fill: #444;
+}
+
+.axis path,
+.axis line,
+.x-baseline {
+  stroke: #888;
+}
+
+.grid line {
+  stroke: #eee;
+}
+
+.grid line.v {
+  stroke: #f3f3f3;
+}
+
+.legend-bg {
+  fill: white;
+  stroke: #ddd;
+}
+
+.load-error {
+  color: #b00020;
+}
+
+.cdf-tooltip,
+.boxplots-tooltip,
+.scorecard-tooltip {
+  background: rgba(255,255,255,0.97);
+  border: 1px solid #888;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  color: #222;
+}
+
+.tooltip-note {
+  color: #555;
+}
+
+/* GPU timing CDF */
+.cdf-chart .lines path.faded {
+  stroke: #d0d0d0;
+}
+
+.cdf-chart .brush .selection {
+  fill: #444;
+  stroke: #444;
+}
+
+.cdf-chart .hover-dot {
+  fill: white;
+}
+
+/* Box plots */
+.boxplots-chart .box-count {
+  fill: #777;
+}
+
+.boxplots-chart .hit {
+  fill: transparent;
+}
+
+.boxplots-chart .whisker,
+.boxplots-chart .cap {
+  stroke: #555;
+}
+
+.boxplots-chart .median {
+  stroke: #222;
+}
+
+.boxplots-chart .box.faded .iqr {
+  fill: #e4e4e4;
+  stroke: #c8c8c8;
+}
+
+.boxplots-chart .box.faded .whisker,
+.boxplots-chart .box.faded .cap {
+  stroke: #c8c8c8;
+}
+
+.boxplots-chart .box.faded .median {
+  stroke: #aaa;
+}
+
+.boxplots-chart .box.hovered .iqr {
+  stroke: #000;
+}
+
+.boxplots-chart .dots .outlier {
+  fill: white;
+}
+
+.boxplots-chart .dots .outlier.faded {
+  stroke: #c8c8c8;
+}
+
+.boxplots-chart .dots .filled {
+  stroke: white;
+}
+
+/* Test scorecard */
+.scorecard-chart .worth-region {
+  fill: #2a7f62;
+  stroke: #2a7f62;
+}
+
+.scorecard-chart .worth-label,
+.scorecard-chart .scorecard-subtitle.recomputed {
+  fill: #1d5e48;
+}
+
+.scorecard-chart .scorecard-subtitle.empty {
+  fill: #b45309;
+}
+
+.scorecard-chart .focus-ring {
+  stroke: #1d5e48;
+}
+
+.scorecard-chart .hit {
+  fill: transparent;
+}
+
+.scorecard-chart circle.mark,
+.scorecard-chart .legend-test {
+  fill: #4a5568;
+}
+
+.scorecard-chart path.mark,
+.scorecard-chart .legend-baseline {
+  fill: white;
+}
+
+.scorecard-chart .mark,
+.scorecard-chart .legend-test {
+  stroke: white;
+}
+
+.scorecard-chart .point.baseline .mark,
+.scorecard-chart .legend-baseline {
+  stroke: #4a5568;
+}
+
+.scorecard-chart .point.hovered .mark {
+  stroke: #000;
+}
+
+.scorecard-chart .ghosts line,
+.scorecard-chart .ghosts circle,
+.scorecard-chart .legend-all {
+  stroke: #9aa3af;
+}
+
+.scorecard-chart .annotations text {
+  fill: #5b4636;
+}
+
+.scorecard-chart .annotations line {
+  stroke: #a08b7a;
+}

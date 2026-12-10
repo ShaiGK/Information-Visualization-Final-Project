@@ -115,7 +115,7 @@
           cursor += slot;
         });
 
-        const svg = container.append("svg")
+        const svg = container.append("svg").attr("class", "boxplots-chart")
           .attr("viewBox", `0 0 ${width} ${height}`)
           .attr("width", width)
           .attr("height", height)
@@ -125,16 +125,16 @@
           .style("font-family", "inherit");
 
         // Background; double-clicking it clears the selection.
-        svg.append("rect").attr("width", width).attr("height", height).attr("fill", "white")
+        svg.append("rect").attr("class", "chart-bg").attr("width", width).attr("height", height)
           .on("dblclick", () => setSelection(null));
 
         svg.append("text").attr("class", "boxplots-title")
           .attr("x", margin.left).attr("y", 24)
-          .attr("font-size", 17).attr("font-weight", 600).attr("fill", "#222")
+          .attr("font-size", 17).attr("font-weight", 600)
           .text("GPU timing by operating system and browser");
         svg.append("text").attr("class", "boxplots-subtitle")
           .attr("x", margin.left).attr("y", 44)
-          .attr("font-size", 12.5).attr("fill", "#555")
+          .attr("font-size", 12.5)
           .text("Each box is one OS and browser. Short = stable timing. No overlap = easy to tell apart.");
 
         const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
@@ -143,19 +143,18 @@
         g.append("g").attr("class", "grid")
           .selectAll("line").data(yTicks).join("line")
           .attr("x1", 0).attr("x2", innerW)
-          .attr("y1", d => y(d)).attr("y2", d => y(d))
-          .attr("stroke", "#eee");
+          .attr("y1", d => y(d)).attr("y2", d => y(d));
 
         g.append("g")
           .call(d3.axisLeft(y).tickValues(yTicks).tickFormat(d3.format("~g")))
           .call(styleAxis);
         // Baseline under the boxes (no tick marks: the labels below name each box).
-        g.append("line").attr("x1", 0).attr("x2", innerW)
-          .attr("y1", innerH).attr("y2", innerH).attr("stroke", "#888");
+        g.append("line").attr("class", "x-baseline").attr("x1", 0).attr("x2", innerW)
+          .attr("y1", innerH).attr("y2", innerH);
 
-        svg.append("text")
+        svg.append("text").attr("class", "axis-label")
           .attr("transform", `translate(18,${margin.top + innerH / 2}) rotate(-90)`)
-          .attr("text-anchor", "middle").attr("font-size", 13).attr("fill", "#222")
+          .attr("text-anchor", "middle").attr("font-size", 13)
           .text("Median GPU dispatch time per visit (ms, log scale)");
 
         // Labels under each box: browser, then how many configurations and visits.
@@ -163,9 +162,9 @@
           .selectAll("g").data(groups).join("g")
           .attr("transform", d => `translate(${d.cx},${innerH})`);
         labels.append("text").attr("y", 17).attr("text-anchor", "middle")
-          .attr("font-size", 12).attr("fill", "#222").text(d => d.browser);
-        labels.append("text").attr("y", 31).attr("text-anchor", "middle")
-          .attr("font-size", 10.5).attr("fill", "#777").text(d => `${d.configs.length} dev.`);
+          .attr("font-size", 12).text(d => d.browser);
+        labels.append("text").attr("class", "box-count").attr("y", 31).attr("text-anchor", "middle")
+          .attr("font-size", 10.5).text(d => `${d.configs.length} dev.`);
 
         // Operating system names under each OS's boxes, with a bracket spanning them.
         const osLabels = g.append("g").attr("class", "os-labels")
@@ -180,13 +179,13 @@
             .attr("stroke", shared.osColor(os)).attr("stroke-width", 3);
           og.append("text")
             .attr("x", (x0 + x1) / 2).attr("y", innerH + 56).attr("text-anchor", "middle")
-            .attr("font-size", 12.5).attr("font-weight", 600).attr("fill", "#222")
+            .attr("font-size", 12.5).attr("font-weight", 600)
             .text(os);
         });
 
         svg.append("text").attr("class", "boxplots-footnote")
           .attr("x", margin.left).attr("y", height - 8)
-          .attr("font-size", 11).attr("fill", "#666")
+          .attr("font-size", 11)
           .text("Whiskers: furthest visit within 1.5 box heights. Hollow dots: outliers. Click a box to select it; Esc clears.");
 
         // One group of marks per box.
@@ -223,14 +222,13 @@
         boxes.append("line").attr("class", "median")
           .attr("x1", -boxW / 2).attr("x2", boxW / 2)
           .attr("y1", d => y(d.median)).attr("y2", d => y(d.median))
-          .attr("stroke", "#222").attr("stroke-width", 2.5);
+          .attr("stroke-width", 2.5);
 
         // Invisible hit area covering the box and whiskers, so the whole box is easy to hover.
         boxes.append("rect").attr("class", "hit")
           .attr("x", -slot / 2).attr("width", slot)
           .attr("y", d => y(d.whiskerHi) - 4)
-          .attr("height", d => y(d.whiskerLo) - y(d.whiskerHi) + 8)
-          .attr("fill", "transparent");
+          .attr("height", d => y(d.whiskerLo) - y(d.whiskerHi) + 8);
 
         // Outliers (hollow) and, when something is selected, the selected configurations' visits
         // (filled). Both live in one layer above the boxes so they can be hovered on their own.
@@ -247,13 +245,9 @@
           .style("display", "none")
           .style("max-width", "260px")
           .style("padding", "8px 10px")
-          .style("background", "rgba(255,255,255,0.97)")
-          .style("border", "1px solid #888")
           .style("border-radius", "4px")
-          .style("box-shadow", "0 2px 6px rgba(0,0,0,0.2)")
           .style("font-size", "13px")
           .style("line-height", "1.35")
-          .style("color", "#222")
           .style("z-index", 10);
 
         function boxHtml(d) {
@@ -351,9 +345,10 @@
             .attr("cx", d => d.group.cx + (d.filled ? d.v.dx : 0))
             .attr("cy", d => y(d.v.ms))
             .attr("r", d => d.filled ? 3.2 : 3)
-            .attr("fill", d => d.filled ? shared.osColor(d.v.os) : "white")
+            .attr("class", d => d.filled ? "filled" : (isSelected(d.v.config) ? "outlier" : "outlier faded"))
+            .attr("fill", d => shared.osColor(d.v.os))
             .attr("fill-opacity", d => d.filled ? 0.85 : 1)
-            .attr("stroke", d => d.filled ? "white" : (isSelected(d.v.config) ? shared.osColor(d.v.os) : "#c8c8c8"))
+            .attr("stroke", d => shared.osColor(d.v.os))
             .attr("stroke-width", d => d.filled ? 0.8 : 1.4)
             .style("cursor", "pointer")
             .on("mouseenter", function (event, d) {
@@ -373,18 +368,14 @@
         // rest faded gray. The hovered box gets a darker outline.
         restyle = function () {
           const active = d => !selected || d.configs.some(c => selected.has(c.config));
+          boxes
+            .classed("faded", d => !active(d))
+            .classed("hovered", d => d === hovered);
           boxes.select("rect.iqr")
-            .attr("fill", d => active(d) ? shared.osColor(d.os) : "#e4e4e4")
+            .attr("fill", d => shared.osColor(d.os))
             .attr("fill-opacity", d => active(d) ? (selected ? 0.3 : 0.45) : 0.6)
-            .attr("stroke", d => d === hovered ? "#000" : (active(d) ? shared.osColor(d.os) : "#c8c8c8"))
+            .attr("stroke", d => shared.osColor(d.os))
             .attr("stroke-width", d => d === hovered ? 2.5 : 1.5);
-          boxes.selectAll("line.whisker, line.cap")
-            .attr("stroke", function () {
-              const d = d3.select(this.parentNode).datum();
-              return active(d) ? "#555" : "#c8c8c8";
-            });
-          boxes.select("line.median")
-            .attr("stroke", d => active(d) ? "#222" : "#aaa");
           drawDots();
         };
         restyle();
@@ -399,8 +390,8 @@
     }
 
     function styleAxis(axisGroup) {
-      axisGroup.selectAll("text").attr("font-size", 12).attr("fill", "#444");
-      axisGroup.selectAll("path, line").attr("stroke", "#888");
+      axisGroup.attr("class", "axis");
+      axisGroup.selectAll("text").attr("font-size", 12);
     }
 
     chart.width = function (_) {
@@ -445,7 +436,7 @@
     }).catch(err => {
       console.error("Box plots could not load data/views.json", err);
       target.append("p")
-        .style("color", "#b00020")
+        .attr("class", "load-error")
         .text("The box plots could not load their data. Serve the page with a local web server " +
               "(for example python3 -m http.server 8000) and reload.");
     });
